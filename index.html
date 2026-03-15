@@ -1,0 +1,401 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>6 Days With You ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:black;
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+/* star background */
+#stars{
+position:fixed;
+top:0;
+left:0;
+z-index:-2;
+}
+
+/* rose petals */
+.petal{
+position:fixed;
+top:-20px;
+font-size:22px;
+animation:fall 8s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(0) rotate(0deg);}
+100%{transform:translateY(100vh) rotate(360deg);}
+}
+
+header{
+padding:20px;
+font-size:28px;
+color:#ff7aa2;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+max-width:420px;
+margin:auto;
+padding:20px;
+}
+
+.day{
+padding:15px;
+border:none;
+border-radius:20px;
+background:#ff4f8b;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+.day:disabled{
+background:#444;
+}
+
+.page{
+display:none;
+padding:25px;
+}
+
+.active{
+display:block;
+}
+
+.bar{
+width:80%;
+margin:auto;
+background:#333;
+border-radius:20px;
+overflow:hidden;
+}
+
+.fill{
+height:25px;
+width:0%;
+background:#ff4f8b;
+}
+
+.chat{
+max-width:400px;
+margin:auto;
+background:#111;
+padding:15px;
+border-radius:15px;
+}
+
+.msg{
+background:#ff4f8b;
+padding:10px;
+border-radius:10px;
+margin:10px;
+}
+
+.gallery img{
+width:120px;
+border-radius:10px;
+margin:10px;
+}
+
+.music{
+position:fixed;
+bottom:15px;
+right:15px;
+background:#ff4f8b;
+padding:12px 16px;
+border-radius:25px;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<header>❤️ A Surprise For You ❤️</header>
+
+<div class="grid" id="grid"></div>
+
+<!-- MESSAGE PAGE -->
+
+<div id="msgPage" class="page">
+
+<h2 id="title"></h2>
+
+<p id="message"></p>
+
+<div class="gallery">
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+<img src="photo3.jpg">
+</div>
+
+<h3>Love Meter</h3>
+
+<div class="bar">
+<div class="fill" id="loveFill"></div>
+</div>
+
+<br>
+
+<button onclick="checkLove()">Check Love 💖</button>
+
+<br><br>
+
+<button onclick="goHome()">Back</button>
+
+</div>
+
+<!-- CHAT PAGE -->
+
+<div id="chatPage" class="page">
+
+<h2>Messages From Me 💬</h2>
+
+<div class="chat" id="chatBox"></div>
+
+<button onclick="startChat()">Read My Messages</button>
+
+<br><br>
+
+<button onclick="goHome()">Back</button>
+
+</div>
+
+<!-- FINAL PAGE -->
+
+<div id="finalPage" class="page">
+
+<h1>❤️ Final Surprise ❤️</h1>
+
+<p>
+
+Even though we were far apart this week,  
+my heart never left you.
+
+Every single day reminded me  
+how lucky I am to have you.
+
+I can't wait to see you again.
+
+</p>
+
+<canvas id="fireworks" width="500" height="300"></canvas>
+
+<button onclick="goHome()">Back</button>
+
+</div>
+
+<div class="music" onclick="toggleMusic()">🎵</div>
+
+<audio id="song" loop>
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function(){
+
+const grid=document.getElementById("grid")
+const start=new Date("2026-03-16")
+const today=Math.floor((new Date()-start)/(1000*60*60*24))
+
+const days=["Mon","Tue","Wed","Thu","Fri","Sat"]
+
+days.forEach((d,i)=>{
+let b=document.createElement("button")
+b.className="day"
+b.innerText=d
+
+if(i<=today){
+b.onclick=()=>openDay(i)
+}else{
+b.disabled=true
+}
+
+grid.appendChild(b)
+})
+
+})
+
+function openDay(i){
+
+goHome()
+
+if(i===3){
+document.getElementById("chatPage").classList.add("active")
+return
+}
+
+if(i===5){
+document.getElementById("finalPage").classList.add("active")
+return
+}
+
+const titles=[
+"Monday – I Miss You",
+"Tuesday – Our Memories",
+"Wednesday – Motivation",
+"",
+"Friday – Love Letter"
+]
+
+const messages=[
+"I already miss you so much.",
+"Every memory with you is precious.",
+"You are strong and amazing.",
+"",
+"You make my world brighter."
+]
+
+document.getElementById("title").innerText=titles[i]
+document.getElementById("message").innerText=messages[i]
+
+document.getElementById("msgPage").classList.add("active")
+
+}
+
+function checkLove(){
+let v=Math.floor(Math.random()*20)+80
+document.getElementById("loveFill").style.width=v+"%"
+}
+
+function goHome(){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"))
+}
+
+function toggleMusic(){
+const s=document.getElementById("song")
+if(s.paused)s.play()
+else s.pause()
+}
+
+function startChat(){
+
+const msgs=[
+"I know there is no network right now...",
+"But I wanted you to read this.",
+"I miss you so much.",
+"And I can't wait to see you again ❤️"
+]
+
+const box=document.getElementById("chatBox")
+box.innerHTML=""
+
+let i=0
+
+const interval=setInterval(()=>{
+
+if(i>=msgs.length){
+clearInterval(interval)
+return
+}
+
+let div=document.createElement("div")
+div.className="msg"
+div.innerText=msgs[i]
+box.appendChild(div)
+
+i++
+
+},1500)
+
+}
+
+/* star background */
+
+const canvas=document.getElementById("stars")
+const ctx=canvas.getContext("2d")
+
+canvas.width=window.innerWidth
+canvas.height=window.innerHeight
+
+let stars=[]
+
+for(let i=0;i<200;i++){
+stars.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*2
+})
+}
+
+function drawStars(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height)
+
+ctx.fillStyle="white"
+
+stars.forEach(s=>{
+ctx.beginPath()
+ctx.arc(s.x,s.y,s.r,0,Math.PI*2)
+ctx.fill()
+})
+
+requestAnimationFrame(drawStars)
+
+}
+
+drawStars()
+
+/* rose petals */
+
+setInterval(()=>{
+
+let p=document.createElement("div")
+p.className="petal"
+p.innerHTML="🌹"
+p.style.left=Math.random()*100+"vw"
+
+document.body.appendChild(p)
+
+setTimeout(()=>p.remove(),8000)
+
+},900)
+
+/* fireworks */
+
+const fw=document.getElementById("fireworks")
+const fctx=fw.getContext("2d")
+
+function firework(){
+
+let x=Math.random()*500
+let y=Math.random()*300
+
+for(let i=0;i<25;i++){
+
+fctx.fillStyle="pink"
+
+fctx.beginPath()
+
+fctx.arc(x+Math.random()*40,y+Math.random()*40,3,0,Math.PI*2)
+
+fctx.fill()
+
+}
+
+}
+
+setInterval(firework,600)
+
+</script>
+
+</body>
+</html>
+
